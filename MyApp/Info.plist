@@ -6,6 +6,8 @@
 	<string>https://appsflyer-skadnetwork.com/</string>
 	<key>OneSignal_app_groups_key</key>
 	<string>group.com.eduval.moments.push</string>
+	<key>OneSignal_suppress_launch_urls</key>
+	<true/>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>

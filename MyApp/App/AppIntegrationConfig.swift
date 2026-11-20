@@ -1,3 +1,5 @@
+import AdSupport
+import AppTrackingTransparency
 import Foundation
 
 enum AppIntegrationConfig {
@@ -7,4 +9,11 @@ enum AppIntegrationConfig {
 
     static let campaignSource = "joilibmo_iosapp"
     static let campaignLandingURL = "https://comfortjmdairy.com/ad/"
+
+    static var advertisingIdentifier: String? {
+        guard ATTrackingManager.trackingAuthorizationStatus == .authorized else {
+            return nil
+        }
+        return ASIdentifierManager.shared().advertisingIdentifier.uuidString
+    }
 }

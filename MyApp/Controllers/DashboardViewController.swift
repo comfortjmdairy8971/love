@@ -35,6 +35,8 @@ final class DashboardViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        AdCampaignService.share.notShowBanner = false
+        AdCampaignService.share.getOneAd()
         // Couple story sits above "Weekly State" in the scroll content.
         navigationItem.title = String(localized: "Dashboard")
         navigationItem.largeTitleDisplayMode = .never

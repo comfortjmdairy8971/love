@@ -21,7 +21,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
         guard ATTrackingManager.trackingAuthorizationStatus == .notDetermined else {
             PushNotificationService.shared.requestPermission()
-            return AppRouter.makeRootViewController()
+            return IntroViewController()
         }
 
         SwitchLog.att("show TrackingPermission screen")
@@ -30,7 +30,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             SwitchLog.att("TrackingPermission finished status=\(ATTrackingManager.trackingAuthorizationStatus.rawValue)")
             AttributionService.shared.trackingAuthorizationResolved()
             PushNotificationService.shared.requestPermission()
-            AppRouter.transition(to: AppRouter.makeRootViewController(), in: self?.window)
+            AppRouter.transition(to: IntroViewController(), in: self?.window)
         }
         return screen
     }
