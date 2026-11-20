@@ -1,3 +1,4 @@
+import AppTrackingTransparency
 import UIKit
 
 final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
@@ -9,11 +10,24 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let window = UIWindow(windowScene: windowScene)
         window.tintColor = .brandAccent
         window.overrideUserInterfaceStyle = AppTheme.current.interfaceStyle
-        window.rootViewController = UserDefaults.standard.bool(forKey: DefaultsKey.hasCompletedOnboarding)
-            ? MainTabBarController()
-            : OnboardingViewController()
+        window.rootViewController = makeRootViewController()
         window.makeKeyAndVisible()
         self.window = window
+    }
+
+    private func makeRootViewController() -> UIViewController {
+        guard !LaunchArgument.isUITesting, ATTrackingManager.trackingAuthorizationStatus == .notDetermined else {
+            return AppRouter.makeRootViewController()
+        }
+
+        SwitchLog.att("show TrackingPermission screen")
+        let screen = TrackingPermissionViewController()
+        screen.onFinished = { [weak self] in
+            SwitchLog.att("TrackingPermission finished status=\(ATTrackingManager.trackingAuthorizationStatus.rawValue)")
+            AttributionService.shared.trackingAuthorizationResolved()
+            AppRouter.transition(to: AppRouter.makeRootViewController(), in: self?.window)
+        }
+        return screen
     }
 
     func sceneDidBecomeActive(_ scene: UIScene) {

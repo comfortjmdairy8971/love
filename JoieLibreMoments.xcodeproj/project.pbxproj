@@ -294,6 +294,7 @@
 				INFOPLIST_FILE = MyApp/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "J&M Joie Libre Moments";
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need camera access to capture moments together";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Your data is used to measure which campaigns bring new couples to Joie Libre Moments.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -345,6 +346,7 @@
 				INFOPLIST_FILE = MyApp/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "J&M Joie Libre Moments";
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need camera access to capture moments together";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Your data is used to measure which campaigns bring new couples to Joie Libre Moments.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;

@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "*You can change this option later in the Settings app." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "*Vous pourrez modifier ce choix plus tard dans l’app Réglages."
+          }
+        }
+      }
+    },
     "-%@ vs last week" : {
       "localizations" : {
         "fr" : {
@@ -137,6 +147,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "+%@ vs semaine dernière"
+          }
+        }
+      }
+    },
+    "Allow tracking on the next screen for:" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisez le suivi sur l’écran suivant pour :"
+          }
+        }
+      }
+    },
+    "More relevant Joie Libre Moments ads in other apps" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des publicités Joie Libre Moments plus pertinentes dans d’autres apps"
+          }
+        }
+      }
+    },
+    "Showing us which campaigns bring new couples" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nous montrer quelles campagnes attirent de nouveaux couples"
+          }
+        }
+      }
+    },
+    "Supporting new rituals and features" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soutenir de nouveaux rituels et fonctionnalités"
           }
         }
       }

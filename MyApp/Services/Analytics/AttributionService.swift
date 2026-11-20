@@ -1,3 +1,4 @@
+import AppTrackingTransparency
 import AppsFlyerLib
 import Foundation
 
@@ -8,6 +9,7 @@ final class AttributionService: NSObject, AppsFlyerLibDelegate, AppsFlyerDeepLin
     private let ud = UserDefaults.standard
     private let firstLaunchGateCompletedKey = "af_first_launch_gate_completed"
 
+    private var isStartDeferred = false
     private var hasStartedAppsFlyer = false
     private var didReceiveOCDSThisLaunch = false
     private var waitTimer: DispatchSourceTimer?
@@ -19,7 +21,7 @@ final class AttributionService: NSObject, AppsFlyerLibDelegate, AppsFlyerDeepLin
 
     func configure() {
         let af = AppsFlyerLib.shared()
-        SwitchLog.af("configure begin appId=\(AppIntegrationConfig.appStoreAppID)")
+        SwitchLog.af("configure begin appId=\(AppIntegrationConfig.appStoreAppID) ATT=\(Self.attStatusLabel)")
 #if DEBUG
         af.isDebug = true
         SwitchLog.af("debug logging enabled")
@@ -36,8 +38,29 @@ final class AttributionService: NSObject, AppsFlyerLibDelegate, AppsFlyerDeepLin
 
         af.registerSessionReadyListener { [weak self] in
             SwitchLog.af("sessionReady fired")
-            self?.startAppsFlyer()
+            self?.startSession()
         }
+    }
+
+    func trackingAuthorizationResolved() {
+        SwitchLog.af("trackingAuthorizationResolved deferred=\(isStartDeferred) ATT=\(Self.attStatusLabel)")
+        guard isStartDeferred else {
+            SwitchLog.af("start was not deferred — nothing to resume")
+            return
+        }
+        isStartDeferred = false
+        startAppsFlyer()
+    }
+
+    private func startSession() {
+        let status = ATTrackingManager.trackingAuthorizationStatus
+        SwitchLog.af("startSession ATT=\(Self.attStatusLabel)")
+        guard status != .notDetermined else {
+            isStartDeferred = true
+            SwitchLog.af("ATT notDetermined — deferring AppsFlyer.start()")
+            return
+        }
+        startAppsFlyer()
     }
 
     private func startAppsFlyer() {
@@ -207,5 +230,15 @@ final class AttributionService: NSObject, AppsFlyerLibDelegate, AppsFlyerDeepLin
         put("af_sub5", dl.afSub5)
 
         return payload
+    }
+
+    private static var attStatusLabel: String {
+        switch ATTrackingManager.trackingAuthorizationStatus {
+        case .notDetermined: return "notDetermined"
+        case .restricted: return "restricted"
+        case .denied: return "denied"
+        case .authorized: return "authorized"
+        @unknown default: return "unknown"
+        }
     }
 }
