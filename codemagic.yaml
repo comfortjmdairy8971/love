@@ -12,6 +12,7 @@ workflows:
       vars:
         XCODE_PROJECT: "JoieLibreMoments.xcodeproj"
         XCODE_SCHEME: "JoieLibreMoments"
+        APP_STORE_APPLE_ID: 6825926761
       xcode: latest
     scripts:
       - name: Set up code signing
@@ -19,8 +20,10 @@ workflows:
           xcode-project use-profiles
       - name: Set build number
         script: |
-          cd $CM_BUILD_DIR
-          agvtool new-version -all $BUILD_NUMBER
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID")
+          NEXT=$((LATEST + 1))
+          sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = $NEXT;/" "$CM_BUILD_DIR/$XCODE_PROJECT/project.pbxproj"
+          echo "Build number: $NEXT"
       - name: Build IPA
         script: |
           xcode-project build-ipa \
