@@ -1,5 +1,5 @@
 {
-  "originHash" : "f7792ec3a190e141f40feb04cf95b0c5a75bf129ff1779067bc822daff1d218f",
+  "originHash" : "c3e61c81b0ec2cc4986af13e83c7e71bd3f4b91a5ee6c936154483bcb88808fd",
   "pins" : [
     {
       "identity" : "appsflyerframework-dynamic",
@@ -8,6 +8,15 @@
       "state" : {
         "revision" : "f0cd2e201376e6fbca46aab29357d807851f1f47",
         "version" : "7.0.4"
+      }
+    },
+    {
+      "identity" : "onesignal-ios-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/OneSignal/OneSignal-iOS-SDK",
+      "state" : {
+        "revision" : "9fd7f926cf6ce83175092ed6880f47fa0b800c87",
+        "version" : "5.8.1"
       }
     }
   ],

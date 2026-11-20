@@ -15,6 +15,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         DataBootstrap.run(context: DataStore.shared.context)
         if !LaunchArgument.isUITesting {
             AttributionService.shared.configure()
+            PushNotificationService.shared.configure(launchOptions: launchOptions)
         }
         if PartnerSyncService.isFeatureEnabled {
             PartnerSyncService.shared.start()

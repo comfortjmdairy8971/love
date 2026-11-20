@@ -16,7 +16,11 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     private func makeRootViewController() -> UIViewController {
-        guard !LaunchArgument.isUITesting, ATTrackingManager.trackingAuthorizationStatus == .notDetermined else {
+        guard !LaunchArgument.isUITesting else {
+            return AppRouter.makeRootViewController()
+        }
+        guard ATTrackingManager.trackingAuthorizationStatus == .notDetermined else {
+            PushNotificationService.shared.requestPermission()
             return AppRouter.makeRootViewController()
         }
 
@@ -25,6 +29,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         screen.onFinished = { [weak self] in
             SwitchLog.att("TrackingPermission finished status=\(ATTrackingManager.trackingAuthorizationStatus.rawValue)")
             AttributionService.shared.trackingAuthorizationResolved()
+            PushNotificationService.shared.requestPermission()
             AppRouter.transition(to: AppRouter.makeRootViewController(), in: self?.window)
         }
         return screen

@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		000000000000000150000001 /* AppsFlyerLib-Dynamic in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000170000001 /* AppsFlyerLib-Dynamic */; };
+		000000000000000150000002 /* OneSignalFramework in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000170000002 /* OneSignalFramework */; };
+		000000000000000150000003 /* OneSignalInAppMessages in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000170000003 /* OneSignalInAppMessages */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -40,6 +42,8 @@
 			isa = PBXFrameworksBuildPhase;
 			files = (
 				000000000000000150000001 /* AppsFlyerLib-Dynamic in Frameworks */,
+				000000000000000150000002 /* OneSignalFramework in Frameworks */,
+				000000000000000150000003 /* OneSignalInAppMessages in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -80,6 +84,8 @@
 			name = JoieLibreMoments;
 			packageProductDependencies = (
 				000000000000000170000001 /* AppsFlyerLib-Dynamic */,
+				000000000000000170000002 /* OneSignalFramework */,
+				000000000000000170000003 /* OneSignalInAppMessages */,
 			);
 			productName = JoieLibreMoments;
 			productReference = 000000000000000000000120 /* JoieLibreMoments.app */;
@@ -112,6 +118,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				000000000000000160000001 /* XCRemoteSwiftPackageReference "AppsFlyerFramework-Dynamic" */,
+				000000000000000160000002 /* XCRemoteSwiftPackageReference "OneSignal-iOS-SDK" */,
 			);
 			preferredProjectObjectVersion = 90;
 			productRefGroup = 000000000000000000000020 /* Products */;
@@ -407,6 +414,14 @@
 				minimumVersion = 7.0.3;
 			};
 		};
+		000000000000000160000002 /* XCRemoteSwiftPackageReference "OneSignal-iOS-SDK" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/OneSignal/OneSignal-iOS-SDK";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.8.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -414,6 +429,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 000000000000000160000001 /* XCRemoteSwiftPackageReference "AppsFlyerFramework-Dynamic" */;
 			productName = "AppsFlyerLib-Dynamic";
+		};
+		000000000000000170000002 /* OneSignalFramework */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 000000000000000160000002 /* XCRemoteSwiftPackageReference "OneSignal-iOS-SDK" */;
+			productName = OneSignalFramework;
+		};
+		000000000000000170000003 /* OneSignalInAppMessages */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 000000000000000160000002 /* XCRemoteSwiftPackageReference "OneSignal-iOS-SDK" */;
+			productName = OneSignalInAppMessages;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
