@@ -28,6 +28,8 @@ final class DataStore {
                 for: Schema(AppSchema.models),
                 configurations: ModelConfiguration(
                     isStoredInMemoryOnly: inMemory,
+                    // `.automatic` would move the store into the push App Group and hide existing data.
+                    groupContainer: .none,
                     cloudKitDatabase: .none
                 )
             )
