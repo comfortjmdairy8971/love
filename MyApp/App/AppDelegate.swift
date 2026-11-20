@@ -13,6 +13,9 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
             PartnerSyncService.shared.unlink()
         }
         DataBootstrap.run(context: DataStore.shared.context)
+        if !LaunchArgument.isUITesting {
+            AttributionService.shared.configure()
+        }
         if PartnerSyncService.isFeatureEnabled {
             PartnerSyncService.shared.start()
         }

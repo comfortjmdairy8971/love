@@ -1,0 +1,15 @@
+{
+  "originHash" : "f7792ec3a190e141f40feb04cf95b0c5a75bf129ff1779067bc822daff1d218f",
+  "pins" : [
+    {
+      "identity" : "appsflyerframework-dynamic",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/AppsFlyerSDK/AppsFlyerFramework-Dynamic",
+      "state" : {
+        "revision" : "f0cd2e201376e6fbca46aab29357d807851f1f47",
+        "version" : "7.0.4"
+      }
+    }
+  ],
+  "version" : 3
+}
