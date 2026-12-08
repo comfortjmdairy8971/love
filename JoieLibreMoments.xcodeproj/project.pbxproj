@@ -28,7 +28,7 @@
 		000000000000000150000000 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			dstPath = "";
-			dstSubfolder = PlugIns;
+			dstSubfolderSpec = 13;
 			files = (
 				000000000000000150000005 /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */,
 			);
